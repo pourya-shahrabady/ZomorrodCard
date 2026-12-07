@@ -165,7 +165,6 @@
 git clone https://github.com/pourya-shahrabady/ZomorrodCard.git
 
 
-```bash
 cd ZomorrodCard
 ```
 
