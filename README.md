@@ -102,15 +102,41 @@
 
 <div align="center">
 
-| صفحه ورود | صفحه اصلی | صفحه مدیریت |
-|:---:|:---:|:---:|
-| ![Login](./screenshots/login.png) | ![Main](./screenshots/main.png) | ![Manage](./screenshots/manage.png) |
+### 🔐 صفحهٔ ورود و ثبت‌نام
 
-> 🖼 **توجه:** برای اضافه کردن اسکرین‌شات، پوشهٔ `screenshots/` را بسازید و تصاویر را با همین نام‌ها قرار دهید.
+<img src="./screenshots/login.png" alt="صفحه ورود" width="400"/>
+
+<br/><br/>
+
+### 🏠 صفحهٔ اصلی — تم تیره
+
+<img src="./screenshots/main-dark.png" alt="صفحه اصلی تم تیره" width="400"/>
+
+<br/><br/>
+
+### ☀️ صفحهٔ اصلی — تم روشن
+
+<img src="./screenshots/main-light.png" alt="صفحه اصلی تم روشن" width="400"/>
+
+<br/><br/>
+
+### 👁 نمایش اطلاعات کارت
+
+<img src="./screenshots/card-visible.png" alt="نمایش اطلاعات کارت" width="400"/>
+
+<br/><br/>
+
+### ⚙️ مدیریت حساب
+
+<img src="./screenshots/manage.png" alt="مدیریت حساب" width="400"/>
+
+<br/><br/>
+
+### 📊 آمار و نمودار
+
+<img src="./screenshots/amar.png" alt="صفحه آمار" width="400"/>
 
 </div>
-
----
 
 <!-- ═══════════════════════════════════════════════════════════ -->
 <!--                    TECH STACK                              -->
