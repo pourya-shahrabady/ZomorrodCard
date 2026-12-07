@@ -6,7 +6,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.14+-blue?logo=python&logoColor=white)
 ![CustomTkinter](https://img.shields.io/badge/CustomTkinter-6.0+-green)
-![SQLite](https://img.shields.io/badge/SQLite-3.50.-lightgrey?logo=sqlite)
+![SQLite](https://img.shields.io/badge/SQLite-3.50-lightgrey?logo=sqlite)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
 </div>
