@@ -1,0 +1,23 @@
+# ─── دیتابیس و لاگ‌ها (اطلاعات حساس) ───
+wallet.db
+error.txt
+
+# ─── پایتون ───
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ─── ویرایشگر ───
+.vscode/
+.idea/
+*.swp
+
+# ─── سیستم‌عامل ───
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── موقت ───
+*.log
+*.tmp
