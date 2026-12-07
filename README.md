@@ -66,5 +66,5 @@
 ### ۱. کلون کردن پروژه
 
 ```bash
-git clone https://github.com/USERNAME/ZomorrodCard.git
+git clone https://github.com/pourya-shahrabady/ZomorrodCard.git
 cd ZomorrodCardgit status
