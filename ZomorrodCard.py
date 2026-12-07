@@ -121,6 +121,9 @@ class Wallet:
         self.show_login_page()# بعد صفحه ورود رو نشون بده
         init_db() # اول دیتابیس بساز
 
+# ============================================================
+# ⚙️ تنظیمات پنجره (اندازه، موقعیت، تم، عنوان)
+# ============================================================
     def window_config(self):
         """
         ⚙️ تنظیمات اولیه‌ی پنجره‌ی اصلی
@@ -136,6 +139,9 @@ class Wallet:
         self.root.configure(fg_color=("#F5F7FA", "#0A0A0A")) #رنگ پس‌زمینه پنجره. تاپل یعنی: رنگ اول برای تم روشن، رنگ دوم برای تم تیره.
         self.root.title("ZomorrodCard")    # عنوانی که بالای پنجره نوشته می‌شه
 
+# ============================================================
+# 📝 ثبت خطاها در فایل error.txt
+# ============================================================
     def error(self, error_message):
         """📝 ثبت خطاها در فایل error.txt برای پیگیری بعدی"""
 
@@ -147,6 +153,9 @@ class Wallet:
             file.write(f"[{timestamp}] {error_message}\n")# نوشتن خطا همراه با زمان
             file.write("=" * 50 + "\n")# خط جداکننده برای خوانایی بهتر
 
+# ============================================================
+# 🌓 تغییر تم بین روشن و تیره
+# ============================================================
     def toggle_theme(self):
         """🌓 تغییر تم بین روشن و تیره"""
 
@@ -167,6 +176,9 @@ class Wallet:
         if hasattr(self, "toggle_visibility_btn"):
             self._update_eye_image()
 
+# ============================================================
+# 🧹 پاک کردن پنجره قبل از رفتن به صفحه جدید
+# ============================================================
     def clear_window(self):
         """🧹 پاک کردن همه‌ی ویجت‌های پنجره (قبل از رفتن به صفحه جدید)"""
 
@@ -175,6 +187,9 @@ class Wallet:
         for widget in self.root.winfo_children():
             widget.destroy()
 
+# ============================================================
+# 🔐 صفحه ورود و ثبت‌نام (Login + Register)
+# ============================================================
     def show_login_page(self):
 
         """
@@ -617,6 +632,9 @@ class Wallet:
                 self.password_login_error_label.update()
                 return True
 
+# ============================================================
+# 🔑 دکمه ورود: چک اعتبار + اتصال به دیتابیس
+# ============================================================
     def click_login(self):
         """
         🔑 وقتی کاربر دکمه «ورود» رو می‌زنه این تابع اجرا می‌شه
@@ -842,6 +860,9 @@ class Wallet:
                 self.password_register_error_label.update()
                 return True
 
+# ============================================================
+# 📝 دکمه ثبت‌نام: چک قوانین + اعتبارسنجی + ذخیره در دیتابیس
+# ============================================================
     def click_register(self):
         """
         📝 وقتی کاربر دکمه «ثبت نام» رو می‌زنه این تابع اجرا می‌شه
@@ -4712,19 +4733,28 @@ class Wallet:
 # 📊 رسم نمودار درآمد و هزینه با matplotlib
 # ═══════════════════════════════════════════════════════════
     def update_statistics_chart(self):
-
+        """
+        نمودار میله‌ای درآمد و هزینه رو رسم می‌کنه:
+          ۱. گرفتن داده از دیتابیس (get_monthly_stats)
+          ۲. آپدیت کارت‌های جمع‌بندی (درآمد کل / هزینه کل)
+          ۳. ساخت نمودار با matplotlib
+          ۴. تبدیل نمودار به عکس و نمایش تو CTkLabel
+        """
         # 1. دریافت داده‌های واقعی از دیتابیس
+        # get_monthly_stats سه لیست برمی‌گردونه: ماه‌ها، درآمدها، هزینه‌ها
         months, incomes, expenses = get_monthly_stats(
             self.current_user_id, self.current_year, self.current_period
         )
 
         # 2. به‌روزرسانی کارت‌های پایین
+        # sum() = جمع همه اعداد لیست
         total_income = sum(incomes)
         total_expense = sum(expenses)
         self.income_total_label.configure(text=f"${total_income:,.2f}")
         self.expense_total_label.configure(text=f"${total_expense:,.2f}")
 
         # 3. رسم نمودار
+        # تنظیم رنگ‌ها بر اساس تم فعلی (روشن/تیره)
         theme = ctk.get_appearance_mode()
         label_color = "white" if theme == "Dark" else "black"
         bg_color = "#D6DADD" if theme == "Light" else "#181818"
@@ -4733,9 +4763,12 @@ class Wallet:
         fig.patch.set_facecolor(bg_color)
         ax.set_facecolor(bg_color)
 
+        # x = موقعیت افقی هر گروه میله (۰، ۱، ۲، ...)
         x = np.arange(len(months))
+        # width = عرض هر میله
         width = 0.35
 
+        # انتخاب رنگ بر اساس تم
         is_dark = ctk.get_appearance_mode() == "Dark"
         if is_dark:
             income_color = "#53FC18"
@@ -4749,9 +4782,11 @@ class Wallet:
             x + width / 2, expenses, width, label="Expense", color=expense_color
         )  # میله ها
 
+        # تنظیم برچسب‌های محور افقی (اسم ماه‌ها)
         ax.set_xticks(x)
         ax.set_xticklabels(months, fontsize=10, color=label_color)  # ماه
 
+        # بلندترین مقدار (برای تعیین محدوده محور Y)
         max_val = max(max(incomes), max(expenses)) if incomes and expenses else 0
 
         # اگر داده‌ای وجود ندارد (max_val == 0)، محدوده پیش‌فرض 0 تا 1000 را اعمال کن
@@ -4760,6 +4795,8 @@ class Wallet:
         else:
             ax.set_ylim(0, max_val * 1.2)
 
+        # حذف کادرهای اضافه (بالا، راست، چپ)
+        # فقط خط پایین می‌مونه
         ax.tick_params(colors=label_color, axis="y")
         ax.grid(axis="y", linestyle="--", alpha=0.3, color="gray")
         ax.spines["top"].set_visible(False)
@@ -4769,7 +4806,7 @@ class Wallet:
 
         ax.legend(
             loc="upper center",
-            bbox_to_anchor=(0.5, -0.15),
+            bbox_to_anchor=(0.5, -0.15),# موقعیت زیر نمودار
             ncol=2,
             frameon=False,
             fontsize=9,
@@ -4780,20 +4817,34 @@ class Wallet:
         buf = io.BytesIO()
         fig.savefig(buf, format="png", bbox_inches="tight")
         buf.seek(0)
-        pil_img = Image.open(buf)
+        pil_img = Image.open(buf)  # تبدیل به عکس با Pillow
 
+        # تبدیل به CTkImage برای نمایش تو CTkLabel
         img_size = (350, 200)
         ctk_img = ctk.CTkImage(light_image=pil_img, dark_image=pil_img, size=img_size)
         self.chart_label.configure(image=ctk_img)
+        # آزادسازی حافظه — بدون این، بعد از چند بار رسم، حافظه پر می‌شه
         plt.close(fig)
-
+    # ═══════════════════════════════════════════════════════════
+    # 🔄 تغییر بین نیم‌سال اول و دوم
+    # ═══════════════════════════════════════════════════════════
     def toggle_stat_period(self):
+        """
+        نیم‌سال رو عوض می‌کنه (اول ↔ دوم) و نمودار رو دوباره رسم می‌کنه:
+        - current_period = "first_6"  → نیم‌سال اول (۶ ماه اول)
+        - current_period = "second_6" → نیم‌سال دوم (۶ ماه دوم)
+        """
+
         if self.current_period == "first_6":
+            # نیم‌سال اول بود → برو دوم
             self.current_period = "second_6"
             self.toggle_btn.configure(text="◀  نیم سال اول")
         else:
+            # نیم‌سال دوم بود → برگرد اول
             self.current_period = "first_6"
             self.toggle_btn.configure(text="نیم سال دوم ▶")
+
+        # دوباره نمودار رو رسم کن
         self.update_statistics_chart()
 
 
