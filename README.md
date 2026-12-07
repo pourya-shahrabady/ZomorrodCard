@@ -255,11 +255,11 @@ ZomorrodCard/
 
 ```mermaid
 graph LR
-    A[کاربر] --> B["ZomorrodCard.py - رابط گرافیکی"]
-    B --> C["Wallet_data.py - لایه دیتابیس"]
-    C --> D[("SQLite - wallet.db")]
-    B --> E["CTkMessagebox - پیام‌ها"]
-    B --> F["Matplotlib - نمودارها"]
+    A[کاربر] --> B[ZomorrodCard.py]
+    B --> C[Wallet_data.py]
+    C --> D[(SQLite)]
+    B --> E[CTkMessagebox]
+    B --> F[Matplotlib]
 ```
 
 ---
