@@ -1,5 +1,5 @@
 customtkinter==6.0.0
 CTkMessagebox==2.7
-matplotlib==3.11.1
+matplotlib==حه.1
 numpy==2.5.1
 pillow==12.3.0

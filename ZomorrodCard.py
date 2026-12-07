@@ -110,16 +110,22 @@ class Wallet:
         
         # --- ۴ آیکون چشم (چون ۲ حالت تم × ۲ حالت باز/بسته داریم) ---
         # برای مخفی/نمایش اطلاعات کارت استفاده می‌شن
-        self.eye_open_light = ctk.CTkImage(Image.open("./eye-1 b.png"), size=(24, 24))
-        self.eye_open_dark = ctk.CTkImage(Image.open("./eye-1.png"), size=(24, 24))
-        self.eye_closed_light = ctk.CTkImage(Image.open("./eye-2 b.png"), size=(24, 24))
-        self.eye_closed_dark = ctk.CTkImage(Image.open("./eye-2.png"), size=(24, 24))
+        try:
+            self.eye_open_light = ctk.CTkImage(Image.open("./eye-1 b.png"), size=(24, 24))
+            self.eye_open_dark = ctk.CTkImage(Image.open("./eye-1.png"), size=(24, 24))
+            self.eye_closed_light = ctk.CTkImage(Image.open("./eye-2 b.png"), size=(24, 24))
+            self.eye_closed_dark = ctk.CTkImage(Image.open("./eye-2.png"), size=(24, 24))
+        except:
+            self.eye_open_light = None
+            self.eye_open_dark = None
+            self.eye_closed_light = None
+            self.eye_closed_dark = None
         # True = اطلاعات کارت مخفی (شماره شبا و CVV با ● پوشیده‌ن)
         # چرا پیش‌فرض مخفی؟ چون امنیت مهم‌تره
         self.card_details_hidden = True
 
-        self.show_login_page()# بعد صفحه ورود رو نشون بده
         init_db() # اول دیتابیس بساز
+        self.show_login_page()# بعد صفحه ورود رو نشون بده
 
 # ============================================================
 # ⚙️ تنظیمات پنجره (اندازه، موقعیت، تم، عنوان)
@@ -139,20 +145,22 @@ class Wallet:
         self.root.configure(fg_color=("#F5F7FA", "#0A0A0A")) #رنگ پس‌زمینه پنجره. تاپل یعنی: رنگ اول برای تم روشن، رنگ دوم برای تم تیره.
         self.root.title("ZomorrodCard")    # عنوانی که بالای پنجره نوشته می‌شه
 
+
 # ============================================================
 # 📝 ثبت خطاها در فایل error.txt
 # ============================================================
     def error(self, error_message):
         """📝 ثبت خطاها در فایل error.txt برای پیگیری بعدی"""
 
-        
-        # mode="a" یعنی اضافه کن به آخر فایل (پاک نکن)
-        # encoding="utf-8" برای پشتیبانی از فارسی
-        with open("error.txt", mode="a", encoding="utf-8") as file:
-            timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")#زمان فعلی
-            file.write(f"[{timestamp}] {error_message}\n")# نوشتن خطا همراه با زمان
-            file.write("=" * 50 + "\n")# خط جداکننده برای خوانایی بهتر
-
+        try:
+            # mode="a" یعنی اضافه کن به آخر فایل (پاک نکن)
+            # encoding="utf-8" برای پشتیبانی از فارسی
+            with open("error.txt", mode="a", encoding="utf-8") as file:
+                timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")#زمان فعلی
+                file.write(f"[{timestamp}] {error_message}\n")# نوشتن خطا همراه با زمان
+                file.write("=" * 50 + "\n")# خط جداکننده برای خوانایی بهتر
+        except Exception:
+            pass
 # ============================================================
 # 🌓 تغییر تم بین روشن و تیره
 # ============================================================
@@ -168,9 +176,11 @@ class Wallet:
         # (خورشید ↔ ماه)آیکون خود دکمه تم رو عوض کن (اگه داری)
         if hasattr(self, "theme_toggle_btn"):
             if ctk.get_appearance_mode() == "Dark":
-                self.theme_toggle_btn.configure(image=self.sun_image)
+                img = self.sun_image
             else:
-                self.theme_toggle_btn.configure(image=self.moon_image)
+                img = self.moon_image
+            if img is not None:
+                self.theme_toggle_btn.configure(image=img)
 
         # عکس دکمه چشم رو هم به‌روز کن (چون رنگ آیکون چشم با تم فرق داره)
         if hasattr(self, "toggle_visibility_btn"):
@@ -943,6 +953,7 @@ class Wallet:
                     self.login_username_entry.configure(
                         border_color=("#3DC515", "#53FC18") # حاشیه سبز = معتبر
                     )
+                    self.qavanin_tayid = False  # ← ✅ ریست پذیرش قوانین برای کاربر بعدی
                 else:
                     # ================================================
                     # ❌ ثبت‌نام ناموفق (احتمالاً نام کاربری تکراری)
@@ -1273,7 +1284,8 @@ class Wallet:
                 else self.eye_closed_dark
             )
         # آیکون دکمه رو با تصویر انتخاب‌شده عوض کن
-        self.toggle_visibility_btn.configure(image=img)
+        if img is not None:
+            self.toggle_visibility_btn.configure(image=img)
 # ═══════════════════════════════════════════════════════════
 # 🙈 نمایش یا مخفی کردن اطلاعات کارت (شبا، CVV، تاریخ، نام)
 # ═══════════════════════════════════════════════════════════
@@ -1446,8 +1458,14 @@ class Wallet:
         self.manage_btn.pack(side="right", padx=0)
 
         # ─── دکمه تغییر تم (خورشید/ماه) ───
-        self.sun_image = ctk.CTkImage(Image.open("./sun.png"), size=(20, 20))
-        self.moon_image = ctk.CTkImage(Image.open("./moon.png"), size=(20, 20))
+        try:
+            self.sun_image = ctk.CTkImage(Image.open("./sun.png"), size=(20, 20))
+        except:
+            self.sun_image = None
+        try:
+            self.moon_image = ctk.CTkImage(Image.open("./moon.png"), size=(20, 20))
+        except:
+            self.moon_image = None
         self.theme_toggle_btn = ctk.CTkButton(
             self.top_frame,
             image=(
@@ -1642,8 +1660,8 @@ class Wallet:
         )
         self.adad_Mojodi.pack(pady=(0, 8))
 
-        if not hasattr(self, "card_details_hidden"):
-            self.card_details_hidden = True
+
+
 
         self.update_card_visibility()
 
@@ -2045,7 +2063,7 @@ class Wallet:
         # ============================================================
         # 📥 پر کردن فیلدها با اطلاعات قبلی (از دیتابیس)
         # ============================================================
-        wallet_info = get_wallet_info(self.current_user_id)
+        wallet_info = get_wallet_info(self.current_user_id) or {}
 
         # اگه نام قبلاً ذخیره شده بود، تو ورودی بذار و حاشیه رو سبز کن
         if wallet_info.get("card_name"):
@@ -2106,7 +2124,7 @@ class Wallet:
         """بررسی می‌کنه نام دارنده کارت خالی نباشه و حداقل ۳ حرف داشته باشه"""
 
         # گرفتن متن وارد شده
-        name = self.card_name_entry.get()
+        name = self.card_name_entry.get().strip()
 
         # --- قانون ۱: خالی نباشه ---
         if not name:
@@ -2264,7 +2282,7 @@ class Wallet:
             return False
         
         # --- فقط حروف و اعداد (بدون علامت خاص) ---
-        elif " " in shaba or search(r"[-!@#$%^&*()+,_.?\":{}|<>]", shaba):
+        elif search(r"[-!@#$%^&*()+,_.?/\":{}|<>]", shaba): 
             self.shaba_error.configure(text="شماره شبا علائم نامعتبر دارد")
             self.shaba_entry.configure(border_color=("#FF1744", "#FF1744"))
             return False
@@ -2340,7 +2358,7 @@ class Wallet:
             else:
 
                 # ─── کد کشور تو لیست نیست (مثل XX, ZZ و...) ───
-                self.shaba_error.configure(text="کد کشور نامعتبر است")
+                self.shaba_error.configure(text="شماره شبا معتبر نیست")
                 self.shaba_entry.configure(border_color=("#FF1744", "#FF1744"))
                 return False
 
@@ -2362,7 +2380,7 @@ class Wallet:
         # ═══════════════════════════════════════════════════════
         # 🚫 لایه ۱: اگه قبلاً شبا ثبت شده، اجازه نده
         # ═══════════════════════════════════════════════════════
-        if get_wallet_info(self.current_user_id).get("iban"):
+        if (get_wallet_info(self.current_user_id) or {}).get("iban"):
             CTkMessagebox(
                 master=self.frame1,
                 title="خطا",
@@ -2498,7 +2516,7 @@ class Wallet:
             Tarikh = self.Tarikh_entry.get()
             cvv = self.cvv_entry.get()
             shaba = self.shaba_entry.get().replace(" ", "").upper()
-            wallet_info = get_wallet_info(self.current_user_id)
+            wallet_info = get_wallet_info(self.current_user_id) or {}
 
             # چک کردن اینکه قبلاً شبا ثبت شده یا نه
             if wallet_info.get("iban"):
@@ -3935,7 +3953,7 @@ class Wallet:
 
         shaba = self.shaba_entry.get().replace(" ", "").upper()
         # 📥  خواندن اطلاعات کارت از دیتابیس
-        wallet_info = get_wallet_info(self.current_user_id)
+        wallet_info = get_wallet_info(self.current_user_id) or {}
         my_iban = wallet_info.get("iban")
 
         # --- کاربر باید شباى خودش رو ثبت کرده باشه ---
@@ -4033,7 +4051,7 @@ class Wallet:
 
             # ─── کد کشور تو لیست نیست (مثل XX, ZZ و...) ───
             else:
-                self.shaba_error.configure(text="کد کشور نامعتبر است")
+                self.shaba_error.configure(text="شماره شبا معتبر نیست")
                 self.shaba_entry.configure(border_color=("#FF1744", "#FF1744"))
                 return False
 
